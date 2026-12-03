@@ -80,10 +80,10 @@ Images are published to Docker Hub (`bfren/wordpress`) and Quay.io (`quay.io/bfr
 | `phpX.Y`                     | `php8.4`               | You want the latest image for a PHP version |
 | `phpX.Y-MAJOR`               | `php8.4-8`             | You want updates, but not breaking changes  |
 | `phpX.Y-MINOR`               | `php8.4-8.0`           | You want fixes only - **recommended**       |
-| `phpX.Y-VERSION`             | `php8.4-8.0.5`         | You want to pin this image exactly          |
+| `phpX.Y-VERSION`             | `php8.4-8.0.6`         | You want to pin this image exactly          |
 | `phpX.Y-wpA.B`               | `php8.4-wp7.1`         | You want to stay on a WordPress version     |
 | `phpX.Y-wpA.B.C`             | `php8.4-wp7.1.5`       | You want an exact WordPress release         |
-| `…-VERSION` versions of both | `php8.4-wp7.1.5-8.0.5` | You want to pin both                        |
+| `…-VERSION` versions of both | `php8.4-wp7.1.5-8.0.6` | You want to pin both                        |
 | `phpX.Y.Z`                   | `php8.4.28`            | You want an exact PHP release               |
 
 A new `MAJOR` version means a breaking change. Before moving to one, read the [changelog](CHANGELOG.md), where each breaking change is marked **Breaking**.

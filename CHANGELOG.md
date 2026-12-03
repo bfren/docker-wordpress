@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [8.0.6] - 2026-12-03
+
+### Changed
+
+- Base image updated to `bfren/nginx-php`
+  [10.0.6](https://github.com/bfren/docker-nginx-php/blob/v10.0.6/CHANGELOG.md), which updates nginx to 1.30.8 for
+  PHP 8.3, 8.4 and 8.5.
+
 ## [8.0.5] - 2026-11-25
 
 ### Added
@@ -80,6 +88,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A failed plugin download no longer leaves an empty plugin directory that later starts treat as installed - which
   meant Ninja Firewall could be silently missing. An empty directory left by an earlier version is now reinstalled.
 
+[8.0.6]: https://github.com/bfren/docker-wordpress/compare/v8.0.5...v8.0.6
 [8.0.5]: https://github.com/bfren/docker-wordpress/compare/v8.0.4...v8.0.5
 [8.0.4]: https://github.com/bfren/docker-wordpress/compare/v8.0.3...v8.0.4
 [8.0.3]: https://github.com/bfren/docker-wordpress/compare/v8.0.2...v8.0.3
