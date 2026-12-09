@@ -10,7 +10,7 @@
 
 It is [Nginx + PHP](https://github.com/bfren/docker-nginx-php) with:
 
-* WordPress 7.1.5 (British English) installed read-only, so core updates come from pulling a new image and can't be changed by plugins or attackers
+* WordPress 7.2 (British English) installed read-only, so core updates come from pulling a new image and can't be changed by plugins or attackers
 * the PHP extensions WordPress requires and recommends, including Imagick and Redis (PHP 8 builds)
 * `wp-config.php` generated from environment variables, with secret keys downloaded once and kept
 * WordPress's scheduled tasks run every minute by the system's cron, instead of on page loads
@@ -75,16 +75,16 @@ DB_PASSWORD=change-me
 
 Images are published to Docker Hub (`bfren/wordpress`) and Quay.io (`quay.io/bfren/wordpress`) for `linux/amd64`, `linux/arm/v7` and `linux/arm64`. Tags start with the PHP version, and can include the WordPress version.
 
-| Tag                          | Example                | Use when                                    |
-| ---------------------------- | ---------------------- | ------------------------------------------- |
-| `phpX.Y`                     | `php8.4`               | You want the latest image for a PHP version |
-| `phpX.Y-MAJOR`               | `php8.4-8`             | You want updates, but not breaking changes  |
-| `phpX.Y-MINOR`               | `php8.4-8.0`           | You want fixes only - **recommended**       |
-| `phpX.Y-VERSION`             | `php8.4-8.0.7`         | You want to pin this image exactly          |
-| `phpX.Y-wpA.B`               | `php8.4-wp7.1`         | You want to stay on a WordPress version     |
-| `phpX.Y-wpA.B.C`             | `php8.4-wp7.1.5`       | You want an exact WordPress release         |
-| `…-VERSION` versions of both | `php8.4-wp7.1.5-8.0.7` | You want to pin both                        |
-| `phpX.Y.Z`                   | `php8.4.28`            | You want an exact PHP release               |
+| Tag                          | Example              | Use when                                    |
+| ---------------------------- | -------------------- | ------------------------------------------- |
+| `phpX.Y`                     | `php8.4`             | You want the latest image for a PHP version |
+| `phpX.Y-MAJOR`               | `php8.4-8`           | You want updates, but not breaking changes  |
+| `phpX.Y-MINOR`               | `php8.4-8.0`         | You want fixes only - **recommended**       |
+| `phpX.Y-VERSION`             | `php8.4-8.0.8`       | You want to pin this image exactly          |
+| `phpX.Y-wpA.B`               | `php8.4-wp7.2`       | You want to stay on a WordPress version     |
+| `phpX.Y-wpA.B.C`             | `php8.4-wp7.2`       | You want an exact WordPress release         |
+| `…-VERSION` versions of both | `php8.4-wp7.2-8.0.8` | You want to pin both                        |
+| `phpX.Y.Z`                   | `php8.4.28`          | You want an exact PHP release               |
 
 A new `MAJOR` version means a breaking change. Before moving to one, read the [changelog](CHANGELOG.md), where each breaking change is marked **Breaking**.
 
@@ -167,7 +167,7 @@ The site blocks hidden files (e.g. `.htaccess`) and PHP files in `uploads` (`hel
 The WordPress version and language come from `overlay/tmp/WP_VERSION` and `overlay/tmp/WP_LOCALE`. To build a different one without changing the files, pass build arguments:
 
 ```sh
-docker buildx build --build-arg WP_LOCALE=de_DE --build-arg WP_VERSION=7.1.5 -f php8.4/Dockerfile -t my-wordpress .
+docker buildx build --build-arg WP_LOCALE=de_DE --build-arg WP_VERSION=7.2 -f php8.4/Dockerfile -t my-wordpress .
 ```
 
 The version must be a released WordPress version, and the locale one that WordPress.org publishes downloads for, or the build fails. Published images always use the files.
