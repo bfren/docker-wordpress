@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [8.0.9] - 2026-12-16
+
+### Security
+
+- Base image updated to `bfren/nginx-php`
+  [10.0.9](https://github.com/bfren/docker-nginx-php/blob/v10.0.9/CHANGELOG.md), which updates nginx to 1.30.9 for PHP 8.3,
+  8.4 and 8.5, fixing six vulnerabilities. It also fixes a use-after-free in BusyBox `awk` (CVE-2026-38753) in every
+  image.
+- The PHP 8.2 images do not have the fixes in nginx 1.30.9, or the 12 security fixes in PHP 8.2.36 - when this version
+  was released, Alpine 3.22 had neither. Use PHP 8.3 or later to get them.
+
 ## [8.0.8] - 2026-12-09
 
 ### Changed
@@ -105,6 +116,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A failed plugin download no longer leaves an empty plugin directory that later starts treat as installed - which
   meant Ninja Firewall could be silently missing. An empty directory left by an earlier version is now reinstalled.
 
+[8.0.9]: https://github.com/bfren/docker-wordpress/compare/v8.0.8...v8.0.9
 [8.0.8]: https://github.com/bfren/docker-wordpress/compare/v8.0.7...v8.0.8
 [8.0.7]: https://github.com/bfren/docker-wordpress/compare/v8.0.6...v8.0.7
 [8.0.6]: https://github.com/bfren/docker-wordpress/compare/v8.0.5...v8.0.6
