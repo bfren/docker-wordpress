@@ -5,6 +5,21 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [8.0.10] - 2026-12-21
+
+### Security
+
+- PHP updated to [8.3.38](https://www.php.net/ChangeLog-8.php#8.3.38),
+  [8.4.29](https://www.php.net/ChangeLog-8.php#8.4.29) and [8.5.14](https://www.php.net/ChangeLog-8.php#8.5.14), which
+  each fix 15 vulnerabilities. These images move to Alpine 3.25.
+- The PHP 8.2 images still have PHP 8.2.35, without the 12 security fixes in 8.2.36 or the 15 in 8.2.37 - when this
+  version was released, Alpine 3.22 had neither. Use PHP 8.3 or later to get them. PHP 8.2 security support ends on
+  2026-12-31.
+- Base image updated to `bfren/nginx-php`
+  [10.0.10](https://github.com/bfren/docker-nginx-php/blob/v10.0.10/CHANGELOG.md), which stops anything running as
+  `www`, such as a vulnerable PHP application, from using nginx to become root in the container. It also fixes the
+  hourly clean-up of old PHP sessions, and moves to Nushell 0.118.0.
+
 ## [8.0.9] - 2026-12-16
 
 ### Security
@@ -116,6 +131,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A failed plugin download no longer leaves an empty plugin directory that later starts treat as installed - which
   meant Ninja Firewall could be silently missing. An empty directory left by an earlier version is now reinstalled.
 
+[8.0.10]: https://github.com/bfren/docker-wordpress/compare/v8.0.9...v8.0.10
 [8.0.9]: https://github.com/bfren/docker-wordpress/compare/v8.0.8...v8.0.9
 [8.0.8]: https://github.com/bfren/docker-wordpress/compare/v8.0.7...v8.0.8
 [8.0.7]: https://github.com/bfren/docker-wordpress/compare/v8.0.6...v8.0.7
