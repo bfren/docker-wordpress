@@ -75,16 +75,16 @@ DB_PASSWORD=change-me
 
 Images are published to Docker Hub (`bfren/wordpress`) and Quay.io (`quay.io/bfren/wordpress`) for `linux/amd64`, `linux/arm/v7` and `linux/arm64`. Tags start with the PHP version, and can include the WordPress version.
 
-| Tag                          | Example              | Use when                                    |
-| ---------------------------- | -------------------- | ------------------------------------------- |
-| `phpX.Y`                     | `php8.4`             | You want the latest image for a PHP version |
-| `phpX.Y-MAJOR`               | `php8.4-8`           | You want updates, but not breaking changes  |
-| `phpX.Y-MINOR`               | `php8.4-8.0`         | You want fixes only - **recommended**       |
-| `phpX.Y-VERSION`             | `php8.4-8.0.9`       | You want to pin this image exactly          |
-| `phpX.Y-wpA.B`               | `php8.4-wp7.2`       | You want to stay on a WordPress version     |
-| `phpX.Y-wpA.B.C`             | `php8.4-wp7.2`       | You want an exact WordPress release         |
-| `…-VERSION` versions of both | `php8.4-wp7.2-8.0.9` | You want to pin both                        |
-| `phpX.Y.Z`                   | `php8.4.28`          | You want an exact PHP release               |
+| Tag                          | Example               | Use when                                    |
+| ---------------------------- | --------------------- | ------------------------------------------- |
+| `phpX.Y`                     | `php8.4`              | You want the latest image for a PHP version |
+| `phpX.Y-MAJOR`               | `php8.4-8`            | You want updates, but not breaking changes  |
+| `phpX.Y-MINOR`               | `php8.4-8.0`          | You want fixes only - **recommended**       |
+| `phpX.Y-VERSION`             | `php8.4-8.0.10`       | You want to pin this image exactly          |
+| `phpX.Y-wpA.B`               | `php8.4-wp7.2`        | You want to stay on a WordPress version     |
+| `phpX.Y-wpA.B.C`             | `php8.4-wp7.2`        | You want an exact WordPress release         |
+| `…-VERSION` versions of both | `php8.4-wp7.2-8.0.10` | You want to pin both                        |
+| `phpX.Y.Z`                   | `php8.4.29`           | You want an exact PHP release               |
 
 A new `MAJOR` version means a breaking change. Before moving to one, read the [changelog](CHANGELOG.md), where each breaking change is marked **Breaking**.
 
