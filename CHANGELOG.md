@@ -5,6 +5,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [8.0.11] - 2026-12-23
+
+### Changed
+
+- Base image updated to `bfren/nginx-php`
+  [10.0.11](https://github.com/bfren/docker-nginx-php/blob/v10.0.11/CHANGELOG.md), which includes `tzdata`, so setting
+  `BF_TZ` no longer needs network access when the container starts. The nginx and PHP versions are unchanged.
+
+### Security
+
+- The system cron requests `wp-cron.php` every minute as `www` instead of root
+  ([docker-alpine-s6#228](https://github.com/bfren/docker-alpine-s6/issues/228)).
+
 ## [8.0.10] - 2026-12-21
 
 ### Security
@@ -131,6 +144,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A failed plugin download no longer leaves an empty plugin directory that later starts treat as installed - which
   meant Ninja Firewall could be silently missing. An empty directory left by an earlier version is now reinstalled.
 
+[8.0.11]: https://github.com/bfren/docker-wordpress/compare/v8.0.10...v8.0.11
 [8.0.10]: https://github.com/bfren/docker-wordpress/compare/v8.0.9...v8.0.10
 [8.0.9]: https://github.com/bfren/docker-wordpress/compare/v8.0.8...v8.0.9
 [8.0.8]: https://github.com/bfren/docker-wordpress/compare/v8.0.7...v8.0.8
