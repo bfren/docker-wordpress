@@ -54,3 +54,12 @@ export def nginx__wordpress_site_is_valid [] {
 
     assert equal 0 $result.exit_code $"nginx -t failed: ($result.stderr)"
 }
+
+
+#======================================================================================================================
+# cron
+#======================================================================================================================
+
+export def cron__wp_cron_does_not_run_as_root [] {
+    assert (open --raw /etc/periodic/1min/wp-cron | str contains "s6-setuidgid www wp-cron")
+}

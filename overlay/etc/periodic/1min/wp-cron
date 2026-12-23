@@ -7,4 +7,5 @@ set -euo pipefail
 # Call wp-cron executable if system cron is enabled
 #======================================================================================================================
 
-bf-env-check WP_USE_SYSTEM_CRON && wp-cron
+# cron runs this as root, but it only makes an HTTP request, so it does not need root
+bf-env-check WP_USE_SYSTEM_CRON && s6-setuidgid www wp-cron
